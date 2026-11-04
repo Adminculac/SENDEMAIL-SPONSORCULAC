@@ -20,6 +20,7 @@ nav{display:flex;gap:6px;margin:22px 0 16px;padding:6px;background:#fff;border:1
 nav button{flex:1 1 auto;font:inherit;font-weight:700;padding:11px 18px;border:none;border-radius:999px;background:transparent;color:var(--navy);cursor:pointer;transition:background .15s}
 nav button:hover{background:var(--soft)}
 nav button.on{background:linear-gradient(90deg,var(--pinkd),var(--pink));color:#fff;box-shadow:0 3px 10px rgba(199,58,128,.35)}
+nav button[data-t=car].on{background:linear-gradient(90deg,#0B6B5A,#1E9C84);box-shadow:0 3px 10px rgba(11,107,90,.3)}
 nav button[data-t=admin].on{background:linear-gradient(90deg,var(--blued),var(--blue));box-shadow:0 3px 10px rgba(13,110,163,.35)}
 .panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 6px 24px rgba(11,79,120,.08)}
 h2{margin:0 0 16px;font-size:19px;color:var(--navy);padding-left:12px;border-left:5px solid var(--pink);line-height:1.3}
@@ -84,32 +85,30 @@ footer{text-align:center;font-size:13px;color:var(--navy);font-weight:700;paddin
 <header>
   <div class="in">
     <img src="data:image/png;base64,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" alt="CULAC – Chulalongkorn University Laboratory Animal Center">
-    <div class="t"><h1>ระบบส่งใบเสนอราคา / ใบแจ้งหนี้</h1><p>Quotation &amp; Invoice Mailing · v14</p></div>
+    <div class="t"><h1>ระบบส่งใบเสนอราคา / ใบแจ้งหนี้</h1><p>Quotation &amp; Invoice Mailing · v17</p></div>
   </div>
   <div class="bar"></div>
 </header>
 <main>
 <nav>
-  <button data-t="new" class="on">1. ส่งงาน</button>
-  <button data-t="mine">2. รายการใบเสนอราคา / ออกใบแจ้งหนี้</button>
-  <button data-t="admin">ผู้ดูแล (ส่งอีเมล)</button>
+  <button data-t="new" class="on">นักวิจัย: ส่งงาน</button>
+  <button data-t="mine">นักวิจัย: รายการ</button>
+  <button data-t="car">รถขนสัตว์</button>
+  <button data-t="admin">ผู้ดูแล</button>
 </nav>
 
 <section id="t-new" class="panel">
   <h2>ส่งงานถึงหัวหน้างาน</h2>
   <form id="fNew" class="grid">
     <div class="full"><label>ต้องการให้หัวหน้างานทำอะไร *</label>
-      <div class="modes"><label class="mode"><input type="radio" name="mode" value="quote" checked> ส่งใบเสนอราคาถึงลูกค้า</label>
-      <label class="mode"><input type="radio" name="mode" value="invoice"> ลูกค้ายืนยันแล้ว ออกใบแจ้งหนี้เลย</label></div></div>
+      <div class="modes"><label class="mode"><input type="radio" name="mode" value="quote" checked> ส่งใบเสนอราคา</label>
+      <label class="mode"><input type="radio" name="mode" value="invoice"> ส่งใบเสนอราคา + ใบแจ้งหนี้ <small style="font-weight:400">(ลูกค้าตกลงแล้ว)</small></label></div></div>
     <div class="full inv-only hide"><label>หัวบิล (ออกใบแจ้งหนี้ในนาม) * <small>(ชื่อ · ที่อยู่ · เลขประจำตัวผู้เสียภาษี)</small></label><textarea name="billingInfo" style="min-height:96px"></textarea></div>
-    <div class="full"><label>ประเภทงาน *</label><select name="jobType"><option>โครงการบริการวิชาการ</option><option>ค่าบริการรถขนสัตว์</option></select></div>
     <div class="full"><label>ชื่อโครงการ / งานบริการ * <small>(ภาษาเดียวกับอีเมลที่จะส่ง)</small></label><input name="projectTitle" required></div>
     <div><label>หน่วยงานสปอนเซอร์ *</label><input name="sponsorOrg" required></div>
     <div><label>ชื่อผู้ติดต่อ <small>(เช่น Dr. John Smith / คุณสมชาย)</small></label><input name="contactName"></div>
-    <div class="full"><label>อีเมลผู้รับที่ต้องการให้ส่งถึง <small>(หลายคนคั่นด้วย , · งานรถขนส่งสัตว์เว้นว่างได้ หัวหน้างานจะหาอีเมลเอง)</small></label><input name="toEmails"></div>
+    <div class="full"><label>อีเมลผู้รับที่ต้องการให้ส่งถึง <small>(หลายคนคั่นด้วย , )</small></label><input name="toEmails"></div>
     <div class="full"><label>อีเมลสำเนา (CC) <small>(ไม่ต้องใส่อีเมลตนเอง ระบบสำเนาให้อัตโนมัติ)</small></label><input name="ccEmails"></div>
-    <div><label>อ้างถึงบันทึกข้อความ ที่ <small>(ถ้ามี เช่น ศ.579/2569)</small></label><input name="memoRef"></div>
-    <div><label>บันทึกข้อความลงวันที่</label><input name="memoDate" type="date"></div>
     <div><label>ภาษาของอีเมล</label><select name="lang"><option value="EN">English</option><option value="TH">ภาษาไทย</option></select></div>
     <div><label>เลขที่ใบเสนอราคา</label><input name="quoteNo"></div>
     <div><label>จำนวนเงิน</label><input name="amount" inputmode="decimal" placeholder="เช่น 150000"></div>
@@ -123,11 +122,21 @@ footer{text-align:center;font-size:13px;color:var(--navy);font-weight:700;paddin
 </section>
 
 <section id="t-mine" class="panel hide">
-  <h2>รายการใบเสนอราคาทั้งหมด</h2>
+  <h2>รายการงานวิจัย / บริการวิชาการ</h2>
   <p style="margin:0 0 4px">เมื่อลูกค้ายืนยันรายการใด ให้กดปุ่ม <b>"ออกใบแจ้งหนี้ได้เลย"</b> ที่รายการนั้น ระบบจะแจ้งเตือนหัวหน้างานทันที</p>
   <div class="row" style="margin-top:0"><button class="btn l s" id="bMine">รีเฟรชรายการ</button></div>
   <div id="mMine" class="msg"></div>
   <div id="lMine"></div>
+</section>
+
+<section id="t-car" class="panel hide">
+  <h2>รถขนสัตว์ (เจ้าหน้าที่รับผิดชอบ)</h2>
+  <div class="row" style="margin-top:0">
+    <input id="carPin" type="password" placeholder="รหัสเจ้าหน้าที่" style="max-width:200px">
+    <button class="btn" id="bCar">เข้าสู่ระบบ / รีเฟรช</button>
+  </div>
+  <div id="mCar" class="msg"></div>
+  <div id="lCar"></div>
 </section>
 
 <section id="t-admin" class="panel hide">
@@ -160,7 +169,7 @@ if (!(window.google && google.script && google.script.run)) {
     function R(s, f) { this._s = s; this._f = f; }
     R.prototype.withSuccessHandler = function (s) { return new R(s, this._f); };
     R.prototype.withFailureHandler = function (f) { return new R(this._s, f); };
-    ['apiSubmitQuote','apiResearcherList','apiRequestInvoice','apiAdminList','apiAdminSave','apiSetDates','apiClose','apiPreview','apiSend'].forEach(function (name) {
+    ['apiSubmitQuote','apiResearcherList','apiRequestInvoice','apiAdminList','apiAdminSave','apiSetDates','apiClose','apiPreview','apiSend','apiCarList'].forEach(function (name) {
       R.prototype[name] = function () {
         var me = this, args = [].slice.call(arguments);
         fetch(GAS_URL, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: name, args: args }) })
@@ -182,7 +191,7 @@ document.getElementById('setUrl').onclick = function (ev) {
   try { if (u) localStorage.setItem('culac_mail_url', u); else localStorage.removeItem('culac_mail_url'); } catch (e) {}
   location.reload();
 };
-var MAX = 10 * 1024 * 1024, DATA = { mine: [], admin: [] };
+var MAX = 10 * 1024 * 1024, DATA = { mine: [], admin: [], car: [] };
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function msg(id,t,ok){var e=$(id);e.textContent=t;e.className='msg '+(t?(ok?'ok':'err'):'')}
@@ -203,7 +212,7 @@ function tag(s){var c=/รอ/.test(s)?'w':/แล้ว|ตกลง/.test(s)?'
 
 [].forEach.call(document.querySelectorAll('nav button'),function(b){b.onclick=function(){
   [].forEach.call(document.querySelectorAll('nav button'),function(x){x.classList.toggle('on',x===b)});
-  ['new','mine','admin'].forEach(function(t){$('t-'+t).classList.toggle('hide',t!==b.dataset.t)});
+  ['new','mine','car','admin'].forEach(function(t){$('t-'+t).classList.toggle('hide',t!==b.dataset.t)});
   if(b.dataset.t==='mine')loadMine()}});
 
 
@@ -243,72 +252,88 @@ $('fNew').onsubmit=function(ev){
   files($('fNewFiles')).then(function(fl){
     google.script.run.withSuccessHandler(function(r){
       btn.disabled=false;f.reset();setMode();
-      if(r.invoice)return msg('mNew','ส่งคำขอออกใบแจ้งหนี้เรียบร้อย เลขที่ '+r.id+' แจ้งหัวหน้างานแล้ว',true);
+      if(r.invoice)return msg('mNew','ส่งเรียบร้อย เลขที่ '+r.id+' หัวหน้างานจะส่งใบเสนอราคาพร้อมใบแจ้งหนี้ให้ลูกค้า',true);
       msg('mNew','ส่งคำขอเรียบร้อย เลขที่ '+r.id+' หัวหน้างานจะตรวจและส่งอีเมลถึงสปอนเซอร์ให้',true);
     }).withFailureHandler(fail('mNew',btn)).apiSubmitQuote(o,fl);
   }).catch(fail('mNew',btn));
 };
 
 /* ---------- แสดงรายการ ---------- */
-function card(r,admin){
+var CAR='ค่าบริการรถขนสัตว์';
+function isCar(r){return r.jobType===CAR}
+function waitInv(r){return (r.invoices||[]).filter(function(i){return i.status==='รอส่งใบแจ้งหนี้'})[0]}
+function sentInv(r){return (r.invoices||[]).filter(function(i){return i.status==='ส่งใบแจ้งหนี้แล้ว'}).slice(-1)[0]}
+/* ปุ่ม "ออกใบแจ้งหนี้ได้": งานวิจัย = นักวิจัย, งานรถ = เจ้าหน้าที่รถ (ผู้ดูแลกดแทนได้) */
+function canAskInv(r){return r.status!=='รอส่งใบเสนอราคา'&&r.status!=='ปิด-ไม่ดำเนินการ'&&!waitInv(r)&&!sentInv(r)}
+function card(r,role){
+  var admin=role==='admin';
   var h='<div class="card"><h3>'+esc(r.projectTitle)+' '+tag(r.status)+'</h3>'+
-    '<p><b>เลขที่คำขอ:</b> '+esc(r.id)+' · <b>วันที่ขอ:</b> '+dt(r.createdAt)+' · <b>ภาษา:</b> '+esc(r.lang)+'</p>'+
-    '<p><b>นักวิจัย:</b> '+esc(r.researcherName)+' ('+esc(r.researcherEmail)+')</p>'+
-    '<p><b>สปอนเซอร์:</b> '+esc(r.sponsorOrg)+(r.contactName?' · '+esc(r.contactName):'')+' · <b>ส่งถึง:</b> '+(r.toEmails?esc(r.toEmails):'<b style="color:var(--bad)">ยังไม่มีอีเมล (หัวหน้างานกรอกตอนส่ง)</b>')+(r.ccEmails?' · <b>CC:</b> '+esc(r.ccEmails):'')+'</p>'+
-    '<p><b>ใบเสนอราคา:</b> '+esc(r.quoteNo||'-')+' · <b>จำนวนเงิน:</b> '+esc(r.amount||'-')+' '+esc(r.currency)+' · <b>ไฟล์:</b> '+links(r.quoteFiles)+'</p>'+
-    (r.noteToSponsor?'<p><b>ข้อความถึงสปอนเซอร์:</b> '+esc(r.noteToSponsor)+'</p>':'')+
-    (r.memoRef||r.memoDate?'<p><b>อ้างถึงบันทึกข้อความ:</b> '+esc(r.memoRef||'-')+(r.memoDate?' · ลงวันที่ '+dt(r.memoDate):'')+'</p>':'')+
-    (sd(r).length?'<p><b>วันที่ใช้บริการรถ:</b> <b style="color:var(--orange)">'+esc(fmtDates(sd(r)))+'</b></p>':'')+
+    '<p><b>เลขที่คำขอ:</b> '+esc(r.id)+' · <b>วันที่ขอ:</b> '+dt(r.createdAt)+' · <b>ภาษา:</b> '+esc(r.lang)+(r.mode==='both'?' · <b>แบบ:</b> ส่งใบเสนอราคา + ใบแจ้งหนี้':'')+'</p>'+
+    '<p><b>'+(isCar(r)?'ผู้รับผิดชอบ':'นักวิจัย')+':</b> '+esc(r.researcherName||'-')+(r.researcherEmail?' ('+esc(r.researcherEmail)+')':'')+'</p>'+
+    '<p><b>ลูกค้า:</b> '+esc(r.sponsorOrg)+(r.contactName?' · '+esc(r.contactName):'')+' · <b>ส่งถึง:</b> '+(r.toEmails?esc(r.toEmails):'<b style="color:var(--bad)">ยังไม่มีอีเมล (กรอกตอนส่ง)</b>')+(r.ccEmails?' · <b>CC:</b> '+esc(r.ccEmails):'')+'</p>'+
+    '<p><b>ใบเสนอราคา:</b> '+esc(r.quoteNo||'-')+' · <b>จำนวนเงิน:</b> '+money(r.amount,r.currency)+' · <b>ไฟล์:</b> '+links(r.quoteFiles)+'</p>'+
+    (r.noteToSponsor?'<p><b>ข้อความถึงลูกค้า:</b> '+esc(r.noteToSponsor)+'</p>':'')+
+    (isCar(r)&&(r.memoRef||r.memoDate)?'<p><b>อ้างถึงบันทึกข้อความ:</b> '+esc(r.memoRef||'-')+(r.memoDate?' · ลงวันที่ '+dt(r.memoDate):'')+'</p>':'')+
+    (isCar(r)&&sd(r).length?'<p><b>วันที่ใช้บริการรถ:</b> <b style="color:var(--orange)">'+esc(fmtDates(sd(r)))+'</b></p>':'')+
     (r.quoteSentAt?'<p><b>ส่งใบเสนอราคาเมื่อ:</b> '+dt(r.quoteSentAt)+'</p>':'')+
     (r.closedReason?'<p><b>เหตุผลที่ปิด:</b> '+esc(r.closedReason)+'</p>':'');
   (r.invoices||[]).forEach(function(i){
-    h+='<div class="inv"><p><b>ใบแจ้งหนี้</b> '+tag(i.status)+' · ขอเมื่อ '+dt(i.createdAt)+' โดย '+esc(i.requestedBy)+'</p>'+
-      '<p><b>จำนวนเงิน:</b> '+esc(i.amount||'-')+' · <b>PO:</b> '+esc(i.poRef||'-')+(i.invoiceNo?' · <b>เลขที่:</b> '+esc(i.invoiceNo):'')+'</p>'+
-      (i.billingInfo?'<p><b>ออกในนาม:</b> '+esc(i.billingInfo)+'</p>':'')+
+    var n=parseInt(i.sendCount,10)||0;
+    h+='<div class="inv"><p><b>ใบแจ้งหนี้</b> '+tag(i.status)+(n>1?' <span class="tag w">ส่งฉบับแก้ไขแล้ว '+(n-1)+' ครั้ง</span>':'')+' · ขอเมื่อ '+dt(i.createdAt)+' โดย '+esc(i.requestedBy)+'</p>'+
+      '<p><b>จำนวนเงิน:</b> '+money(i.amount,r.currency)+(i.invoiceNo?' · <b>เลขที่:</b> '+esc(i.invoiceNo):'')+(i.poRef?' · <b>PO:</b> '+esc(i.poRef):'')+'</p>'+
+      (i.billingInfo?'<p style="white-space:pre-line"><b>หัวบิล:</b> '+esc(i.billingInfo)+'</p>':'')+
       (i.requestNote?'<p><b>หมายเหตุ:</b> '+esc(i.requestNote)+'</p>':'')+
-      '<p><b>เอกสารอ้างอิง:</b> '+links(i.refFiles)+(i.sentAt?' · <b>ไฟล์ที่ส่ง:</b> '+links(i.invoiceFiles)+' · <b>ส่งเมื่อ:</b> '+dt(i.sentAt):'')+'</p>'+
-      (admin&&i.status==='รอส่งใบแจ้งหนี้'?'<div class="row" style="margin-top:8px"><button class="btn o s" onclick="openSend(\'invoice\',\''+r.id+'\',\''+i.id+'\')">แนบใบแจ้งหนี้และส่งอีเมล</button></div>':'')+
+      (i.sentAt?'<p><b>ไฟล์ที่ส่ง:</b> '+links(i.invoiceFiles)+' · <b>ส่งล่าสุด:</b> '+dt(i.sentAt)+'</p>':'')+
+      (admin&&i.status==='รอส่งใบแจ้งหนี้'?'<div class="row" style="margin-top:8px"><button class="btn o s" onclick="openSend(\'invoice\',\''+r.id+'\',\''+i.id+'\')">แนบใบแจ้งหนี้และส่ง</button></div>':'')+
+      (admin&&i.status==='ส่งใบแจ้งหนี้แล้ว'?'<div class="row" style="margin-top:8px"><button class="btn l s" onclick="openSend(\'invoice\',\''+r.id+'\',\''+i.id+'\',1)">ส่งฉบับแก้ไข</button></div>':'')+
       '</div>';
   });
-  var open=r.status!=='รอส่งใบเสนอราคา'&&r.status!=='ปิด-ไม่ดำเนินการ';
   h+='<div class="row">';
-  if(admin&&r.status!=='ปิด-ไม่ดำเนินการ')h+='<button class="btn '+(r.status==='รอส่งใบเสนอราคา'?'o':'l')+' s" onclick="openSend(\'quote\',\''+r.id+'\')">'+(r.status==='รอส่งใบเสนอราคา'?'ตรวจและส่งใบเสนอราคา':'ส่งใบเสนอราคาซ้ำ')+'</button>';
-  if(!admin&&r.status==='รอส่งใบเสนอราคา')h+='<b>รอหัวหน้างานส่งใบเสนอราคาถึงสปอนเซอร์</b>';
-  if(open)h+='<button class="btn '+(admin?'':'o ')+'s" onclick="'+(admin?'openInvReq':'okInv')+'(\''+r.id+'\','+(admin?1:0)+')">'+(admin?'ออกใบแจ้งหนี้ให้สปอนเซอร์':'ลูกค้ายืนยันแล้ว ออกใบแจ้งหนี้ได้เลย')+'</button>';
-  if(admin)h+='<button class="btn l s" onclick="openEdit(\''+r.id+'\')">แก้ไขข้อมูล</button>';
-  if(admin&&r.status!=='ปิด-ไม่ดำเนินการ')h+='<button class="btn l s" onclick="openDates(\''+r.id+'\')">ระบุวันที่ใช้บริการรถ</button>';
+  if(admin&&r.status!=='ปิด-ไม่ดำเนินการ'&&r.mode!=='both')h+='<button class="btn l s" onclick="openSend(\'quote\',\''+r.id+'\')">'+(r.status==='รอส่งใบเสนอราคา'?'ส่งใบเสนอราคา':'ส่งใบเสนอราคาซ้ำ')+'</button>';
+  if(admin&&isCar(r)&&r.status!=='ปิด-ไม่ดำเนินการ')h+='<button class="btn l s" onclick="openDates(\''+r.id+'\')">ระบุวันที่ใช้บริการรถ</button>';
   if(admin&&r.status!=='ปิด-ไม่ดำเนินการ')h+='<button class="btn l s" onclick="closeReq(\''+r.id+'\')">ปิดรายการ (ไม่ดำเนินการ)</button>';
   return h+'</div></div>';
 }
 var OPEN={};
 function money(a,c){var n=Number(String(a||'').replace(/,/g,''));return a&&!isNaN(n)?n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' '+(c||''):esc(a||'-')}
 function tog(k){OPEN[k]=!OPEN[k];var e=document.getElementById('d-'+k);if(e)e.classList.toggle('hide',!OPEN[k])}
-function table(list,admin){
+function table(list,role){
   if(!list.length)return '';
-  var h='<div class="tw"><table class="list"><thead><tr><th>วันที่รับ</th><th>รายการ / ผู้รับ</th><th>เลขที่</th><th class="r">จำนวนเงิน</th><th>วันที่ใช้บริการ</th><th>ส่งถึง</th><th>สถานะ</th><th>จัดการ</th></tr></thead><tbody>';
+  var admin=role==='admin',showDate=role!=='res';
+  var h='<div class="tw"><table class="list"><thead><tr><th>วันที่รับ</th><th>รายการ / ลูกค้า</th><th>เลขที่</th><th class="r">จำนวนเงิน</th>'+(showDate?'<th>วันที่ใช้บริการ</th>':'')+'<th>ส่งถึง</th><th>สถานะ</th><th>จัดการ</th></tr></thead><tbody>';
   list.forEach(function(r){
-    var k=(admin?'a':'m')+r.id,inv=r.invoices||[],wait=inv.filter(function(i){return i.status==='รอส่งใบแจ้งหนี้'})[0];
-    var st=tag(r.status)+(r.quoteSentAt?'<br>ส่งเมื่อ '+dt(r.quoteSentAt):'')+inv.map(function(i){return '<br>'+tag(i.status)+(i.sentAt?'<br>ส่งเมื่อ '+dt(i.sentAt):'')}).join('');
-    var act='',closed=r.status==='ปิด-ไม่ดำเนินการ',sent=r.status!=='รอส่งใบเสนอราคา'&&!closed;
+    var k=role[0]+r.id,inv=r.invoices||[],wait=waitInv(r),last=sentInv(r);
+    var st=tag(r.status)+(r.quoteSentAt?'<br>ส่งเมื่อ '+dt(r.quoteSentAt):'')+inv.map(function(i){var n=parseInt(i.sendCount,10)||0;return '<br>'+tag(i.status)+(n>1?' <b>(แก้ไข '+(n-1)+')</b>':'')+(i.sentAt?'<br>ส่งเมื่อ '+dt(i.sentAt):'')}).join('');
+    var act='';
     if(admin&&r.status==='รอส่งใบเสนอราคา')act+='<button class="btn o s" onclick="openSend(\'quote\',\''+r.id+'\')">ส่งใบเสนอราคา</button>';
-    if(admin&&wait)act+='<button class="btn o s" onclick="openSend(\'invoice\',\''+r.id+'\',\''+wait.id+'\')">ส่งใบแจ้งหนี้</button>';
-    if(sent&&!wait)act+='<button class="btn '+(admin?'':'o ')+'s" onclick="'+(admin?'openInvReq':'okInv')+'(\''+r.id+'\','+(admin?1:0)+')">'+(admin?'ออกใบแจ้งหนี้':'ออกใบแจ้งหนี้ได้เลย')+'</button>';
+    if(admin&&wait)act+='<button class="btn o s" onclick="openSend(\'invoice\',\''+r.id+'\',\''+wait.id+'\')">'+(r.mode==='both'?'ส่งใบเสนอราคา + ใบแจ้งหนี้':'ส่งใบแจ้งหนี้')+'</button>';
+    if(admin&&!wait&&last)act+='<button class="btn l s" onclick="openSend(\'invoice\',\''+r.id+'\',\''+last.id+'\',1)">ส่งฉบับแก้ไข</button>';
+    if(canAskInv(r)){
+      if(admin)act+='<button class="btn s" onclick="openInvReq(\''+r.id+'\',1)">ออกใบแจ้งหนี้</button>';
+      else if(role==='res'&&!isCar(r))act+='<button class="btn o s" onclick="okInv(\''+r.id+'\',\'res\')">ออกใบแจ้งหนี้ได้เลย</button>';
+      else if(role==='car'&&isCar(r))act+='<button class="btn o s" onclick="okInv(\''+r.id+'\',\'car\')">ออกใบแจ้งหนี้ได้</button>';
+    }
     if(admin)act+='<button class="btn l s" onclick="openEdit(\''+r.id+'\')">แก้ไข</button>';
     act+='<button class="btn l s" onclick="tog(\''+k+'\')">รายละเอียด</button>';
     h+='<tr class="m"><td class="n">'+dt(r.createdAt).slice(0,10)+'</td>'+
-      '<td><span class="tag '+(r.jobType==='ค่าบริการรถขนสัตว์'?'':'w')+'" style="font-size:12px">'+esc(r.jobType||'โครงการบริการวิชาการ')+'</span><span class="t1">'+esc(r.projectTitle)+'</span>'+esc(r.sponsorOrg)+(r.contactName?' · '+esc(r.contactName):'')+'</td>'+
+      '<td>'+(admin?'<span class="tag '+(isCar(r)?'':'w')+'" style="font-size:12px">'+esc(r.jobType||'โครงการบริการวิชาการ')+'</span>':'')+(r.mode==='both'?' <span class="tag g" style="font-size:12px">ใบเสนอราคา + ใบแจ้งหนี้</span>':'')+'<span class="t1">'+esc(r.projectTitle)+'</span>'+esc(r.sponsorOrg)+(r.contactName?' · '+esc(r.contactName):'')+'</td>'+
       '<td class="n">'+esc(r.quoteNo||'-')+'</td><td class="r">'+money(r.amount,r.currency)+'</td>'+
-      '<td>'+(sd(r).length?'<b style="color:var(--orange)">'+esc(fmtDates(sd(r)))+'</b>':'-')+'</td>'+
+      (showDate?'<td>'+(isCar(r)&&sd(r).length?'<b style="color:var(--orange)">'+esc(fmtDates(sd(r)))+'</b>':'-')+'</td>':'')+
       '<td>'+(r.toEmails?esc(r.toEmails).replace(/, /g,'<br>'):'<b style="color:var(--bad)">ยังไม่มีอีเมล</b>')+'</td>'+
       '<td>'+st+'</td><td><div class="act">'+act+'</div></td></tr>'+
-      '<tr class="d'+(OPEN[k]?'':' hide')+'" id="d-'+k+'"><td colspan="8">'+card(r,admin)+'</td></tr>';
+      '<tr class="d'+(OPEN[k]?'':' hide')+'" id="d-'+k+'"><td colspan="'+(showDate?8:7)+'">'+card(r,role)+'</td></tr>';
   });
   return h+'</tbody></table></div>';
+}
+function loadCar(){
+  msg('mCar','กำลังโหลด...',true);
+  google.script.run.withSuccessHandler(function(l){DATA.car=l;msg('mCar',l.length?'':'ยังไม่มีงานรถขนสัตว์',false);
+    $('lCar').innerHTML=table(l,'car')}).withFailureHandler(fail('mCar')).apiCarList($('carPin').value);
 }
 function loadMine(){
   msg('mMine','กำลังโหลด...',true);
   google.script.run.withSuccessHandler(function(l){DATA.mine=l;msg('mMine',l.length?'':'ยังไม่มีรายการใบเสนอราคา',false);
-    $('lMine').innerHTML=table(l,false)}).withFailureHandler(fail('mMine')).apiResearcherList();
+    $('lMine').innerHTML=table(l,'res')}).withFailureHandler(fail('mMine')).apiResearcherList();
 }
 function todo(r){return r.status==='รอส่งใบเสนอราคา'||(r.invoices||[]).some(function(i){return i.status==='รอส่งใบแจ้งหนี้'})}
 function drawAlert(){
@@ -342,27 +367,29 @@ function openDates(id){
 function drawAdmin(){
   drawAlert();
   var l=DATA.admin.filter(function(r){return $('flt').value==='all'||todo(r)});
-  $('lAdmin').innerHTML=table(l,true)||'<p><b>ไม่มีรายการ</b></p>';
+  $('lAdmin').innerHTML=table(l,'admin')||'<p><b>ไม่มีรายการ</b></p>';
 }
 function loadAdmin(){
   msg('mAdmin','กำลังโหลด...',true);
   google.script.run.withSuccessHandler(function(l){DATA.admin=l;msg('mAdmin','');drawAdmin()}).withFailureHandler(fail('mAdmin')).apiAdminList($('pin').value);
 }
-$('bMine').onclick=loadMine;$('bAdmin').onclick=loadAdmin;$('flt').onchange=drawAdmin;
+$('bMine').onclick=loadMine;$('bCar').onclick=loadCar;$('bAdmin').onclick=loadAdmin;$('flt').onchange=drawAdmin;
 
 /* ---------- หน้าต่าง ---------- */
 function show(html){$('mbox').innerHTML=html;$('modal').classList.add('on')}
 function hide(){$('modal').classList.remove('on');$('mbox').innerHTML=''}
-function find(id){return DATA.admin.concat(DATA.mine).filter(function(r){return r.id===id})[0]}
+function find(id){return DATA.admin.concat(DATA.mine,DATA.car).filter(function(r){return r.id===id})[0]}
 
-function okInv(id){
-  var r=find(id);
-  if((r.invoices||[]).some(function(i){return i.status==='รอส่งใบแจ้งหนี้'}))return msg('mMine','รายการนี้แจ้งไว้แล้ว รอหัวหน้างานส่งใบแจ้งหนี้',false);
-  if(!confirm('ยืนยันว่าลูกค้าตอบรับแล้ว\n"'+r.projectTitle+'"\nให้หัวหน้างานออกใบแจ้งหนี้ได้เลย ?'))return;
-  msg('mMine','กำลังแจ้งหัวหน้างาน...',true);
+function okInv(id,who){
+  var r=find(id),car=who==='car',m=car?'mCar':'mMine';
+  if(waitInv(r))return msg(m,'รายการนี้แจ้งไว้แล้ว รอหัวหน้างานส่งใบแจ้งหนี้',false);
+  if(!confirm((car?'ยืนยันว่าออกใบแจ้งหนี้ค่ารถขนสัตว์ได้แล้ว':'ยืนยันว่าลูกค้าตอบรับแล้ว')+'\n"'+r.projectTitle+'"\nให้หัวหน้างานออกใบแจ้งหนี้ ?'))return;
+  msg(m,'กำลังแจ้งหัวหน้างาน...',true);
   google.script.run.withSuccessHandler(function(){
-    google.script.run.withSuccessHandler(function(l){DATA.mine=l;$('lMine').innerHTML=table(l,false);msg('mMine','แจ้งหัวหน้างานเรียบร้อยแล้ว หัวหน้างานจะส่งใบแจ้งหนี้ให้ลูกค้า',true)}).withFailureHandler(fail('mMine')).apiResearcherList();
-  }).withFailureHandler(fail('mMine')).apiRequestInvoice(id,{},{amount:r.amount||''},[]);
+    msg(m,'แจ้งหัวหน้างานเรียบร้อยแล้ว หัวหน้างานจะส่งใบแจ้งหนี้ให้ลูกค้า',true);
+    if(car)google.script.run.withSuccessHandler(function(l){DATA.car=l;$('lCar').innerHTML=table(l,'car')}).withFailureHandler(fail(m)).apiCarList($('carPin').value);
+    else google.script.run.withSuccessHandler(function(l){DATA.mine=l;$('lMine').innerHTML=table(l,'res')}).withFailureHandler(fail(m)).apiResearcherList();
+  }).withFailureHandler(fail(m)).apiRequestInvoice(id,car?{carPin:$('carPin').value}:{},{amount:r.amount||''},[]);
 }
 function openInvReq(id,admin){
   var r=find(id);
@@ -383,18 +410,21 @@ function openInvReq(id,admin){
   };
 }
 
-function openSend(kind,reqId,invId){
+function openSend(kind,reqId,invId,resend){
   var r=find(reqId),inv=invId?(r.invoices||[]).filter(function(i){return i.id===invId})[0]:null,isInv=kind==='invoice';
-  show('<h2>'+(isInv?'ส่งใบแจ้งหนี้':'ส่งใบเสนอราคา')+': '+esc(r.projectTitle)+'</h2><div class="grid">'+
+  show('<h2>'+(isInv?(resend?'ส่งใบแจ้งหนี้ฉบับแก้ไข':(r.mode==='both'?'ส่งใบเสนอราคา + ใบแจ้งหนี้':'ส่งใบแจ้งหนี้')):'ส่งใบเสนอราคา')+': '+esc(r.projectTitle)+'</h2><div class="grid">'+
     (r.toEmails?'<div class="full"><label>ส่งถึง <small>(ตามอีเมลที่นักวิจัยกรอกไว้)</small></label><p style="margin:0"><b>To:</b> '+esc(r.toEmails)+(r.ccEmails?' · <b>CC:</b> '+esc(r.ccEmails):'')+'</p></div>'
      :'<div class="full"><label>ส่งถึง (To) * <small>(นักวิจัยไม่ได้ระบุ กรุณากรอกอีเมลผู้รับ หลายคนคั่นด้วย , )</small></label><input id="sTo"></div>'+
       '<div class="full"><label>สำเนา (CC)</label><input id="sCc"></div>')+
     (isInv&&inv.billingInfo?'<div class="full"><label>หัวบิลที่นักวิจัยแจ้ง <small>(ใช้ทำใบแจ้งหนี้)</small></label><p style="margin:0;white-space:pre-line;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--soft)">'+esc(inv.billingInfo)+'</p></div>':'')+
-    (isInv?'<div><label>เลขที่ใบแจ้งหนี้ *</label><input id="sNo"></div>'+
-      '<div><label>กำหนดชำระ</label><input id="sDue" type="date"></div>'+
+    (resend?'<div class="full alert"><p><b style="color:var(--pinkd)">ใบแจ้งหนี้นี้ส่งไปแล้วเมื่อ '+dt(inv.sentAt)+'</b> · ส่งฉบับแก้ไขเมื่อเอกสารเดิมผิดเท่านั้น อีเมลจะแจ้งลูกค้าว่าเป็น "ฉบับแก้ไข" ใช้แทนฉบับเดิม</p></div>':'')+
+    (isInv&&r.mode==='both'?'<div class="full"><label>ใบเสนอราคาที่จะแนบไปด้วย</label><p style="margin:0">'+links(r.quoteFiles)+'</p></div>':'')+
+    (isInv?'<div><label>เลขที่ใบแจ้งหนี้ *</label><input id="sNo" value="'+esc(resend?inv.invoiceNo:'')+'"></div>'+
+      '<div><label>กำหนดชำระ</label><input id="sDue" type="date" value="'+esc(resend?String(inv.dueDate||'').slice(0,10):'')+'"></div>'+
       '<div><label>จำนวนเงิน <small>('+esc(r.currency)+')</small></label><input id="sAmt" value="'+esc(inv.amount||r.amount)+'"></div>'+
-      '<div><label>ไฟล์ใบแจ้งหนี้ * <small>(PDF)</small></label><input id="sFiles" type="file" multiple></div>'+
-      '<div class="full"><label>บัญชีรับเงินของโครงการ <small>(เว้นว่าง = ใช้บัญชีกลางใน Settings)</small></label><textarea id="sPay" style="min-height:60px" placeholder="ชื่อบัญชี · ธนาคาร · สาขา · เลขที่บัญชี"></textarea></div>'
+      '<div><label>'+(resend?'ไฟล์ใบแจ้งหนี้ฉบับแก้ไข *':'ไฟล์ใบแจ้งหนี้ *')+' <small>(PDF)</small></label><input id="sFiles" type="file" multiple></div>'+
+      '<div class="full"><label>บัญชีรับเงินของโครงการ <small>(เว้นว่าง = ใช้บัญชีกลางใน Settings)</small></label><textarea id="sPay" style="min-height:60px" placeholder="ชื่อบัญชี · ธนาคาร · สาขา · เลขที่บัญชี">'+esc(resend?inv.payInfo||'':'')+'</textarea></div>'+
+      '<div class="full"><label>ส่งหลักฐานการชำระเงินที่ E-mail <small>(เว้นว่าง = ใช้อีเมลใน Settings)</small></label><input id="sProof" type="email" placeholder="Assaree.W@chula.ac.th" value="'+esc(resend?inv.proofEmail||'':'')+'"></div>'
      :'<div class="full"><label>ไฟล์ที่นักวิจัยแนบ</label><p style="margin:0">'+links(r.quoteFiles)+'</p></div>'+
       '<div class="full"><label>แนบไฟล์เพิ่ม <small>(ถ้ามี)</small></label><input id="sFiles" type="file" multiple></div>')+
     '<div class="full"><label>หัวเรื่อง <small>(เว้นว่าง = ใช้หัวเรื่องอัตโนมัติ)</small></label><input id="sSub"></div>'+
@@ -405,7 +435,7 @@ function openSend(kind,reqId,invId){
   [].forEach.call($('mbox').querySelectorAll('input,textarea'),function(e){e.addEventListener('input',function(){$('sGo').disabled=true})});
   function p(){var o={kind:kind,reqId:reqId,invId:invId||'',subject:$('sSub').value,extraNote:$('sNote').value};
     if($('sTo')){o.to=$('sTo').value.trim();o.cc=$('sCc').value.trim()}
-    if(isInv){o.invoiceNo=$('sNo').value.trim();o.dueDate=$('sDue').value;o.amount=$('sAmt').value;o.payInfo=$('sPay').value.trim()}return o}
+    if(isInv){o.invoiceNo=$('sNo').value.trim();o.dueDate=$('sDue').value;o.amount=$('sAmt').value;o.payInfo=$('sPay').value.trim();o.proofEmail=$('sProof').value.trim();if(resend)o.resend=true}return o}
   function prev(){
     if($('sTo')&&!$('sTo').value.trim())return msg('mS','กรุณากรอกอีเมลผู้รับ แล้วกด "① ดูตัวอย่างอีเมล"',false);
     msg('mS','กำลังสร้างตัวอย่าง...',true);$('sGo').disabled=true;
@@ -418,7 +448,7 @@ function openSend(kind,reqId,invId){
     var b=this,o=p();
     if(isInv&&!o.invoiceNo)return msg('mS','กรุณากรอกเลขที่ใบแจ้งหนี้',false);
     if(isInv&&!$('sFiles').files.length)return msg('mS','กรุณาแนบไฟล์ใบแจ้งหนี้',false);
-    if(!confirm('ยืนยันส่งอีเมลจริงถึง '+sentTo+' ?'))return;
+    if(!confirm((resend?'ยืนยันส่งใบแจ้งหนี้ฉบับแก้ไข':'ยืนยันส่งอีเมลจริง')+' ถึง '+sentTo+' ?'))return;
     b.disabled=true;msg('mS','กำลังส่งอีเมล...',true);
     files($('sFiles')).then(function(fl){
       google.script.run.withSuccessHandler(function(x){hide();loadAdmin();msg('mAdmin','ส่งอีเมลเรียบร้อย ถึง '+x.sentTo,true)})
